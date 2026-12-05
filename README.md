@@ -8,7 +8,7 @@ FloatLens（浮镜）是一款适用于 Mac 的桌面悬浮窗 / 画中画工具
 
 **macOS 15.2+ · Apple Silicon & Intel**
 
-### [下载 FloatLens 1.1.7 for macOS](FloatLens-1.1.7.dmg?raw=true)
+### [下载 FloatLens 1.1.7 for macOS](https://fcwenmingxing.github.io/floatlens/info.html#download)
 
 [查看详细介绍与功能动画](https://fcwenmingxing.github.io/floatlens/info.html) · [安装方法](#安装与开始使用) · [English overview](#english-overview)
 
@@ -48,7 +48,7 @@ FloatLens（浮镜）是一款适用于 Mac 的桌面悬浮窗 / 画中画工具
 
 ## 安装与开始使用
 
-1. [下载 `FloatLens-1.1.7.dmg`](FloatLens-1.1.7.dmg?raw=true)，打开磁盘映像。
+1. [下载 `FloatLens-1.1.7.dmg`](https://fcwenmingxing.github.io/floatlens/info.html#download)，打开磁盘映像。
 2. 把 **FloatLens.app** 拖入 **Applications（应用程序）**，然后启动。
 3. 首次采集时，前往 **系统设置 → 隐私与安全性 → 屏幕与系统音频录制**，授予 FloatLens 所需的屏幕录制权限。按系统提示重新打开应用。
 4. 在“我的浮窗”选择 **新建窗口浮窗**，选择窗口、程序、桌面或显示器；需要局部内容时使用 **新建区域浮窗**。
@@ -113,7 +113,7 @@ Features include window pinning, region capture, desktop mirroring, 10%–1,000%
 
 Requires **macOS 15.2 or later**. Universal binary for **Apple Silicon and Intel**; hands-on testing was performed on Apple Silicon. Screen content stays on your Mac; activation, device management, and update checks use an online service. The current DMG is **ad-hoc signed, not Developer ID signed** and may be blocked by macOS on first launch.
 
-[Download FloatLens 1.1.7](FloatLens-1.1.7.dmg?raw=true) · [Animated product guide (Chinese)](https://fcwenmingxing.github.io/floatlens/info.html)
+[Download FloatLens 1.1.7](https://fcwenmingxing.github.io/floatlens/info.html#download) · [Animated product guide (Chinese)](https://fcwenmingxing.github.io/floatlens/info.html)
 
 ## 仓库与在线演示
 
