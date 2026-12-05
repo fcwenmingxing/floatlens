@@ -6,13 +6,13 @@
 
 FloatLens（浮镜）是一款适用于 Mac 的桌面悬浮窗 / 画中画工具。把窗口、整个程序、桌面、显示器或框选区域变成实时浮窗，在写代码、查资料、看教程或关注实时看板时，减少来回切换。
 
-**macOS 15.2+ · Apple Silicon & Intel · 30 天全功能试用**
+**macOS 15.2+ · Apple Silicon & Intel**
 
 ### [下载 FloatLens 1.1.7 for macOS](FloatLens-1.1.7.dmg?raw=true)
 
-[查看详细介绍与功能动画](info.html) · [安装方法](#安装与开始使用) · [English overview](#english-overview)
+[查看详细介绍与功能动画](https://fcwenmingxing.github.io/floatlens/info.html) · [安装方法](#安装与开始使用) · [English overview](#english-overview)
 
-> 在 GitHub 仓库里点击 `info.html` 默认显示源码。下载仓库后可直接用浏览器打开；开启 GitHub Pages 后，通过站点的 `/info.html` 路径访问在线演示。页面中的演示为原创自动播放动画，不会采集你的屏幕。
+> [直接打开在线功能演示](https://fcwenmingxing.github.io/floatlens/info.html)。页面中的动画为原创功能示意，不会采集你的屏幕；下载仓库后也可在本地打开 `info.html`。
 
 ![FloatLens 浮镜 macOS 主界面：新建窗口浮窗、区域浮窗、快捷键与浮窗历史](pictures/floatlens-main.png)
 
@@ -68,9 +68,8 @@ FloatLens（浮镜）是一款适用于 Mac 的桌面悬浮窗 / 画中画工具
 | 查看历史 | `⌃⌥H` / Control + Option + H |
 | 显示或隐藏所有浮窗 | 默认未绑定，可在“快捷键”中设置 |
 
-### 试用与授权
+### 授权说明
 
-- 首次启动自动开始 **30 天全功能试用**。
 - 个人版最多绑定 **2 台设备**；家庭版最多 **5 台设备**。此处不提供价格或购买链接，请向发布者咨询激活码。
 - 在“关于”中激活、刷新授权或解绑设备。同一台设备重复激活不重复占位。
 - 激活、设备名额管理及更新检查需要连接独立服务。新签发的付费授权凭据有效期为 10 天，通过联网刷新续期；不代表只购买了 10 天使用权，也不保证永久离线可用。
@@ -112,9 +111,9 @@ shasum -a 256 FloatLens-1.1.7.dmg
 
 Features include window pinning, region capture, desktop mirroring, 10%–1,000% content zoom, panning, opacity controls, pause/resume, selectable frame rates, global keyboard shortcuts, and recent-source history. Floating panels mirror content; they do not provide remote control of the source app.
 
-Requires **macOS 15.2 or later**. Universal binary for **Apple Silicon and Intel**; hands-on testing was performed on Apple Silicon. Includes a **30-day full-feature trial**. Screen content stays on your Mac; activation, device management, and update checks use an online service. The current DMG is **ad-hoc signed, not Developer ID signed** and may be blocked by macOS on first launch.
+Requires **macOS 15.2 or later**. Universal binary for **Apple Silicon and Intel**; hands-on testing was performed on Apple Silicon. Screen content stays on your Mac; activation, device management, and update checks use an online service. The current DMG is **ad-hoc signed, not Developer ID signed** and may be blocked by macOS on first launch.
 
-[Download FloatLens 1.1.7](FloatLens-1.1.7.dmg?raw=true) · [Animated product guide (Chinese)](info.html)
+[Download FloatLens 1.1.7](FloatLens-1.1.7.dmg?raw=true) · [Animated product guide (Chinese)](https://fcwenmingxing.github.io/floatlens/info.html)
 
 ## 仓库与在线演示
 
@@ -135,7 +134,7 @@ floatlens/
 
 ### 发布者设置
 
-上传到 GitHub 的公开仓库后，在 **Settings → Pages → Deploy from a branch** 选择 `main` 分支和 `/(root)`，部署完成后使用 Pages 给出的站点地址加上 `/info.html` 访问演示。将这个实际地址填入仓库 About 的 Website；本仓库不预设用户名或域名。
+在线演示已发布至 [FloatLens 产品页面](https://fcwenmingxing.github.io/floatlens/info.html)。GitHub Pages 使用 `main` 分支的仓库根目录部署。
 
 为帮助用户检索，建议在 GitHub 仓库 About 中填写：
 
