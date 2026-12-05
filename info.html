@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FloatLens 浮镜 — Mac 窗口置顶、画中画与区域悬浮窗</title>
+  <meta name="description" content="FloatLens 浮镜是 macOS 窗口置顶与画中画工具。把窗口、程序、桌面或屏幕区域变成实时悬浮窗，支持缩放、透明度、跨桌面显示和快捷键。观看功能动画，下载 1.1.7，试用 30 天。">
+  <meta name="keywords" content="FloatLens,浮镜,macOS,Mac,窗口置顶,悬浮窗,画中画,picture-in-picture,always-on-top,floating window,screen region capture">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="FloatLens 浮镜 — 重要的内容，一直在眼前">
+  <meta property="og:description" content="Mac 窗口、桌面、程序与区域画中画。macOS 15.2+，Apple Silicon 与 Intel，30 天全功能试用。">
+  <link rel="icon" type="image/png" href="pictures/floatlens-icon.png">
+  <style>
+    :root{--ink:#152942;--muted:#53667e;--blue:#155bd7;--line:#dae3ef;--pale:#eef4fc;--white:#fff;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;color:var(--ink);background:#fcfdff;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:4px}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #bc5407;outline-offset:5px}img{max-width:100%;height:auto}button{color:inherit}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25;letter-spacing:-.035em}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:21px}p{color:var(--muted)}.wrap{width:min(1160px,calc(100% - 64px));margin:auto}.skip{position:fixed;top:-80px;left:20px;z-index:10;background:white;padding:12px}.skip:focus{top:12px}.eyebrow{color:var(--blue);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 23px;border-radius:12px;border:1px solid var(--line);background:white;text-decoration:none;font-weight:650;line-height:1.5}.button.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 5px 15px #155bd71a}.button:hover{filter:brightness(.96)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.muted{color:var(--muted)}.small{font-size:14px}.section{padding:92px 0;border-top:1px solid var(--line)}.intro{max-width:670px;margin:18px 0 36px}.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;border:1px solid var(--line);padding:5px 12px;border-radius:50px;background:#fff}
+    header{position:sticky;top:0;z-index:5;background:#fcfdfff0;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:21px;font-weight:750;letter-spacing:-.04em}.brand img{width:38px;height:38px}.brand span{font-size:14px;color:var(--muted);font-weight:500;margin-left:2px}.nav-links{display:flex;align-items:center;gap:25px}.nav-links>a:not(.button){color:var(--muted);text-decoration:none;font-size:14px}.nav .button{min-height:40px;font-size:14px;padding:8px 16px}
+    .hero{padding:86px 0 68px;overflow:hidden;background:radial-gradient(ellipse at 80% 55%,#dfebff 0,transparent 57%)}.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:45px}.hero h1{font-size:clamp(43px,5.2vw,66px);font-weight:760;margin:23px 0;line-height:1.16;letter-spacing:-.055em}.hero h1 em{font-style:normal;color:var(--blue)}.hero-copy{font-size:18px;max-width:440px}.hero-meta{margin-top:20px;font-size:14px}.hero-note{margin-top:14px;font-size:13px}.hero-art{height:395px;position:relative;isolation:isolate}.mock-window{background:#ffffffed;border:1px solid #bacbe3;border-radius:15px;box-shadow:0 18px 50px #294b7f14;overflow:hidden}.mock-bar{height:39px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid #dfe7f1;font-size:12px;color:#52647b}.dots{display:flex;gap:5px;margin-right:12px}.dots i{width:7px;height:7px;border-radius:50%;background:#cad5e3}.dots i:first-child{background:#ed8a80}.dots i:nth-child(2){background:#e9c36a}.dots i:nth-child(3){background:#8ac4a1}.work-window{position:absolute;inset:20px 42px 40px 0;transform:rotate(-4deg);background:#fdfefe}.document{display:grid;grid-template-columns:85px 1fr;height:calc(100% - 39px)}.doc-sidebar{padding:25px 13px;background:#edf2f8;border-right:1px solid #dfe7f1}.doc-sidebar span{display:block;height:7px;background:#c5d3e5;border-radius:5px;margin-bottom:17px}.doc-sidebar span:first-child{background:#80a7e6}.doc-body{padding:28px}.doc-body strong{font-size:18px}.line{height:7px;border-radius:5px;background:#e3eaf4;margin-top:14px}.line.short{width:62%}.code-block{background:#f0f5fc;padding:16px;border-radius:9px;color:#54749d;font:12px/2 ui-monospace,SFMono-Regular,monospace;margin-top:25px}.hero-pip{position:absolute;width:70%;right:-4px;bottom:23px;transform:rotate(3deg);box-shadow:0 24px 55px #17488e30;border:2px solid white}.hero-pip .mock-bar{background:#f9fbff;color:#155bd7;justify-content:space-between}.landscape{display:block;width:100%;height:auto;background:#d5e9f4}.pip-footer{padding:9px 14px;background:#fff;display:flex;justify-content:space-between;font-size:12px;color:#50657e}.float-label{position:absolute;right:5px;top:4px;color:#426087;font-size:14px;background:#ffffffcc;border:1px solid #d3dfef;padding:9px 15px;border-radius:50px}.hero-caption{position:absolute;bottom:-15px;right:2px;font-size:12px}.facts{display:flex;gap:42px;padding-top:63px}.fact{border-left:2px solid #c1d5f6;padding-left:15px}.fact strong{font-size:20px}.fact p{font-size:14px;margin-top:2px}
+    .sources{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px;margin-top:46px}.source{padding:26px 0;border-top:1px solid var(--line)}.source .symbol{font-size:14px;color:var(--blue);font-weight:650;margin-bottom:13px;display:block;letter-spacing:.04em}.source h3{margin-bottom:12px}.source p{font-size:15px}.source small{display:block;color:#62758e;font-size:13px;margin-top:15px}.screenshot-section{background:#f0f5fd}.split-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:35px}.split-heading p{max-width:390px}.app-figure{margin:0 auto;max-width:990px}.app-figure img{display:block;border-radius:18px;box-shadow:0 25px 60px #253e6026;border:1px solid #394654}.app-figure figcaption{margin-top:16px;font-size:13px;text-align:center;color:var(--muted)}.workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}.workflow h3{margin:16px 0 10px}.workflow p{font-size:15px}.workflow .step{font-size:14px;color:var(--blue);font-weight:650}.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:25px 50px;margin-top:43px}.feature-list article{display:grid;grid-template-columns:38px 1fr;gap:15px;border-top:1px solid var(--line);padding-top:24px}.feature-icon{width:35px;height:35px;border-radius:10px;background:#eaf1fd;color:#245cb8;display:grid;place-items:center;font-size:18px}.feature-list h3{font-size:19px;margin:3px 0 9px}.feature-list p{font-size:15px}.keys{margin-top:42px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:22px 26px;background:var(--pale);border-radius:14px;font-size:14px}.key{display:flex;align-items:center;gap:10px}kbd{padding:3px 8px;background:white;border:1px solid #cbd6e6;border-bottom-width:2px;border-radius:5px;font:14px ui-monospace,SFMono-Regular,monospace;white-space:nowrap}.privacy{background:#17304e;color:white}.privacy .eyebrow{color:#a9ceff}.privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}.privacy h2{margin-top:18px}.privacy p{color:#c0d0e3}.privacy-text{margin-top:22px}.privacy ul{margin:0;padding-left:20px;color:#c0d0e3}.privacy li{margin:0 0 17px}.privacy li strong{color:white}.faq-grid{display:grid;grid-template-columns:.65fr 1fr;gap:70px}.faq-list{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-weight:650;padding-right:10px}details p{font-size:15px;margin-top:14px}.download-section{background:linear-gradient(145deg,#edf4ff,#f9fbff);text-align:center}.download-icon{width:76px;height:76px;margin-bottom:20px}.download-section h2{margin-bottom:16px}.download-section .actions{justify-content:center}.release-info{margin:26px auto;display:flex;justify-content:center;flex-wrap:wrap;gap:9px 24px;font-size:14px;color:var(--muted)}.install-note{max-width:760px;margin:26px auto 0;padding:20px 24px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14px}.install-note strong{color:var(--ink)}.checksum{max-width:760px;margin:18px auto 0;font-size:13px;color:var(--muted)}.checksum code{display:block;overflow-wrap:anywhere;font-size:12px;margin-top:6px}.footer{padding:27px 0;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer p{font-size:13px}.footer a{font-size:14px}
+    @media(min-width:1250px){.hero-art{margin-left:10px}}@media(max-width:950px){.hero-grid{gap:25px}.hero h1{font-size:46px}.hero-art{height:340px}.work-window{right:15px}.doc-body{padding:18px}.hero-pip{width:80%}.sources{grid-template-columns:repeat(2,1fr)}.privacy-grid{gap:40px}.facts{gap:28px}.faq-grid{gap:35px}}
+    @media(max-width:720px){.wrap{width:calc(100% - 36px)}.nav{height:66px}.brand{font-size:19px}.brand span,.nav-links>a:not(.button){display:none}.nav-links{gap:0}.nav .button{padding:8px 12px}.hero{padding:48px 0}.hero-grid{grid-template-columns:1fr;gap:36px}.hero h1{font-size:48px;max-width:500px}.hero-copy{font-size:17px}.hero-art{height:340px;width:min(100%,480px);margin:auto}.work-window{right:35px}.hero-pip{width:68%;right:4px}.facts{padding-top:40px;justify-content:space-between;gap:10px}.fact{padding-left:10px}.fact strong{font-size:17px}.fact p{font-size:12px}.section{padding:57px 0}.sources{gap:0 24px}.source p{font-size:14px}.split-heading{display:block}.split-heading p{margin-top:18px}.app-figure img{border-radius:9px}.workflow{grid-template-columns:1fr;gap:25px}.workflow h3{margin:7px 0}.feature-list{grid-template-columns:1fr;gap:22px}.keys{align-items:start;flex-direction:column}.privacy-grid,.faq-grid{grid-template-columns:1fr;gap:30px}.privacy ul{padding-left:19px}.footer-inner{align-items:start;flex-direction:column;gap:10px}.download-section h2{font-size:32px}.release-info{gap:6px 15px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+  <link rel="stylesheet" href="pictures/floatlens-demo.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FloatLens 浮镜","alternateName":"FloatLens","operatingSystem":"macOS 15.2+","applicationCategory":"UtilitiesApplication","softwareVersion":"1.1.7","description":"macOS 窗口置顶与画中画工具，将窗口、程序、区域、桌面或显示器变成实时浮窗。","inLanguage":["zh-CN","en"],"featureList":["Always-on-top windows","Picture-in-picture","Screen region mirroring","Content zoom","Global keyboard shortcuts"]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header><nav class="wrap nav" aria-label="主导航"><a class="brand" href="#main"><img src="pictures/floatlens-icon.png" width="38" height="38" alt="">FloatLens <span>浮镜</span></a><div class="nav-links"><a href="#demo">功能演示</a><a href="#features">功能</a><a href="#start">上手指南</a><a class="button primary" href="FloatLens-1.1.7.dmg" download>下载 Mac 版</a></div></nav></header>
+  <main id="main">
+    <section class="hero"><div class="wrap">
+      <div class="hero-grid"><div><span class="tag">为 macOS 而生 · FloatLens 1.1.7</span><h1>重要的内容，<br>一直<em>在眼前。</em></h1><p class="hero-copy">把窗口、桌面或一小块画面，变成随手可见的置顶浮窗。专注手头的事，不错过另一边。</p><div class="actions"><a class="button primary" href="FloatLens-1.1.7.dmg" download>下载 FloatLens <span class="small">1.1.7</span></a><a class="button" href="#demo">观看功能演示</a></div><p class="hero-meta">macOS 15.2+ &nbsp; / &nbsp; Apple Silicon 与 Intel</p><p class="hero-note">30 天全功能试用 · 约 1.95 MB · <a class="signing-link" href="#install-signing">安装与签名说明</a></p></div>
+        <div class="hero-art" role="img" aria-label="功能示意：在工作文档上方保留一个教程画中画浮窗，并非真实应用截图">
+          <div class="mock-window work-window"><div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span>我的工作空间</div><div class="document"><div class="doc-sidebar"><span></span><span></span><span></span><span></span></div><div class="doc-body"><strong>专注这一刻</strong><div class="line"></div><div class="line short"></div><div class="line"></div><div class="code-block">focus = your_work<br>reference = always_visible<br>less_switching = more_flow</div></div></div></div>
+          <span class="float-label">少一点切换，多一点专注</span><div class="mock-window hero-pip"><div class="mock-bar"><span>FloatLens · 教程窗口</span><span>置顶</span></div><svg class="landscape" viewBox="0 0 400 218" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bdddf4"/><stop offset="1" stop-color="#eff7fa"/></linearGradient></defs><rect width="400" height="218" fill="url(#sky)"/><circle cx="300" cy="53" r="22" fill="#fff9e3"/><path d="M0 172 90 50 177 159 239 78 400 190V218H0" fill="#90aec5"/><path d="m53 101 37-51 44 57-29-15-13 8-12-13z" fill="#edf5fa"/><path d="M0 190 142 116 221 170 320 115 400 168V218H0" fill="#537d96"/><path d="M0 205 104 177 234 199 400 169V218H0" fill="#345d75"/><circle cx="200" cy="109" r="25" fill="#ffffffd9"/><path d="m195 98 16 11-16 11z" fill="#245d94"/></svg><div class="pip-footer"><span>参考画面始终可见</span><span>画中画</span></div></div><span class="hero-caption">功能示意 · 非实机截图</span>
+        </div>
+      </div><div class="facts"><div class="fact"><strong>不只一扇窗口</strong><p>程序、桌面、区域与显示器</p></div><div class="fact"><strong>10%–1,000%</strong><p>独立缩放浮窗中的内容</p></div><div class="fact"><strong>画面留在本机</strong><p>不上传采集到的屏幕内容</p></div></div>
+    </div></section>
+
+    <section id="demo" class="section"><div class="wrap">
+      <div class="demo-heading"><div><p class="eyebrow">FloatLens in motion</p><h2>让画面留下，让工作继续。</h2><p class="intro">从一扇窗口，到一小块内容。三个短动画，看看浮镜如何融入你的工作。</p></div><button class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>暂停演示动画</button></div>
+
+      <article class="motion-story" aria-labelledby="window-story-title">
+        <figure><div class="film">
+          <svg viewBox="0 0 900 560" role="img" aria-labelledby="window-film-title window-film-desc">
+            <title id="window-film-title">窗口置顶自动演示</title><desc id="window-film-desc">选中教程窗口，创建缩小的实时镜像。切回工作笔记后，教程浮窗仍保留在右下方，源窗口和浮窗中的轨道动画同步播放。</desc>
+            <defs>
+              <linearGradient id="window-wallpaper" x2="1" y2="1"><stop stop-color="#e5eafc"/><stop offset="1" stop-color="#cadcf0"/></linearGradient>
+              <linearGradient id="lesson-bg" x2="1" y2="1"><stop stop-color="#172a54"/><stop offset="1" stop-color="#403568"/></linearGradient>
+              <radialGradient id="planet-fill" cx=".3" cy=".2" r=".8"><stop stop-color="#b8e0ef"/><stop offset=".55" stop-color="#699fd2"/><stop offset="1" stop-color="#44679c"/></radialGradient>
+              <filter id="window-shadow" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#203f6a" flood-opacity=".18"/></filter>
+              <g id="tutorial-art">
+                <rect width="650" height="370" rx="15" fill="#f8fbff"/>
+                <path d="M15 43H635V315H15Z" fill="url(#lesson-bg)"/>
+                <circle cx="24" cy="22" r="5" fill="#e79b91"/><circle cx="42" cy="22" r="5" fill="#e9c67e"/><circle cx="60" cy="22" r="5" fill="#93c6ab"/>
+                <text x="88" y="28">轨道运动 · 教程</text><text x="592" y="28" class="tiny">播放中</text>
+                <g fill="#a5b9dc"><circle cx="98" cy="88" r="2"/><circle cx="545" cy="124" r="2"/><circle cx="485" cy="268" r="2"/><circle cx="162" cy="249" r="1.6"/><circle cx="515" cy="74" r="1.5"/></g>
+                <ellipse cx="325" cy="178" rx="171" ry="82" fill="none" stroke="#687fa8" stroke-width="1.5" transform="rotate(-18 325 178)"/>
+                <circle cx="325" cy="178" r="64" fill="url(#planet-fill)"/>
+                <path d="M272 148Q330 180 381 154M268 178Q325 204 384 184M286 213Q333 225 365 208" fill="none" stroke="#a1c6e5" stroke-width="5" opacity=".45"/>
+                <g class="orbit-dot"><circle cx="476" cy="178" r="8" fill="#f5d79a"/><circle cx="476" cy="178" r="15" fill="#f5d79a" opacity=".12"/></g>
+                <text x="37" y="284" class="light tiny">用可视化理解运动</text>
+                <rect x="27" y="332" width="594" height="4" rx="2" fill="#dce5f2"/><rect class="lesson-progress" x="27" y="332" width="594" height="4" rx="2" fill="#547dd0"/>
+                <text x="27" y="358" class="tiny">实时教程画面</text><text x="563" y="358" class="tiny">01 / 06</text>
+              </g>
+            </defs>
+            <rect width="900" height="560" fill="url(#window-wallpaper)"/><path d="M0 430Q400 270 900 440V560H0Z" fill="#dbe7f6" opacity=".6"/>
+            <path d="M0 0H900V36H0Z" fill="#f6f9ff" opacity=".8"/><text x="25" y="24" class="tiny">工作桌面</text><text x="780" y="24" class="tiny">FloatLens</text>
+            <use href="#tutorial-art" transform="translate(64 82)" filter="url(#window-shadow)"/>
+            <rect class="window-mark" x="59" y="77" width="660" height="380" rx="20" fill="none" stroke="#3678e1" stroke-width="3"/>
+            <g class="window-work"><g transform="translate(83 103)" filter="url(#window-shadow)">
+              <rect width="668" height="373" rx="15" fill="#fff"/><path d="M0 44H668" stroke="#e2e9f2"/><circle cx="25" cy="23" r="5" fill="#b7c8dc"/><circle cx="43" cy="23" r="5" fill="#c8d5e5"/><circle cx="61" cy="23" r="5" fill="#d6e0ec"/><text x="90" y="29">工作笔记</text>
+              <path d="M0 45H130V373H15Q0 373 0 358Z" fill="#eff4fb"/><rect x="18" y="77" width="93" height="30" rx="7" fill="#dce8fa"/><text x="30" y="98" class="tiny blue">学习笔记</text><text x="30" y="143" class="tiny">参考资料</text><text x="30" y="182" class="tiny">待办事项</text>
+              <text x="167" y="101" class="strong">把思路写下来</text><text x="167" y="137">教程在旁边，注意力留在这里。</text><path d="M167 176H580M167 200H538M167 224H560" stroke="#e4ebf5" stroke-width="8" stroke-linecap="round"/><rect x="163" y="252" width="377" height="72" rx="9" fill="#f0f5fc"/><text x="182" y="281" class="tiny">今日笔记</text><text x="182" y="307" class="tiny">理解轨道与运动的关系</text>
+            </g></g>
+            <g class="window-pip" filter="url(#window-shadow)"><use href="#tutorial-art"/><rect x="-3" y="-3" width="656" height="376" rx="18" fill="none" stroke="#fff" stroke-width="6"/></g>
+            <path class="window-pointer" d="M0 0 0 27 7 20 14 33 20 30 13 18 24 18Z" fill="#213b60" stroke="white" stroke-width="2"/>
+            <text x="26" y="535" class="tiny">窗口镜像 · 场景示意</text>
+          </svg>
+        </div><figcaption class="film-caption"><span>选中教程窗口</span><span>生成置顶浮窗</span><span>回到手头的工作</span></figcaption></figure>
+        <div class="story-copy"><p class="story-label">WINDOW PICTURE-IN-PICTURE</p><h3 id="window-story-title">教程在旁边，<br>思路不断线。</h3><p>把整扇窗口变成实时画中画。切回笔记或工作应用，参考画面依然留在视野里。</p><p class="story-detail">适合视频教程、参考文档和运行日志。浮窗用于观看，操作仍回到源应用。</p></div>
+      </article>
+
+      <article class="motion-story" aria-labelledby="region-story-title">
+        <figure><div class="film">
+          <svg viewBox="0 0 900 560" role="img" aria-labelledby="region-film-title region-film-desc">
+            <title id="region-film-title">区域框选自动演示</title><desc id="region-film-desc">在数据面板中框选一块趋势图，将该区域单独生成浮窗。切回项目计划后，只有选中的图表保留在右下角，不包含周围无关界面。</desc>
+            <defs>
+              <linearGradient id="region-wallpaper" x2="1" y2="1"><stop stop-color="#dbeeea"/><stop offset="1" stop-color="#d1e1ee"/></linearGradient>
+              <linearGradient id="chart-fill" x2="0" y2="1"><stop stop-color="#6ab5b0" stop-opacity=".22"/><stop offset="1" stop-color="#6ab5b0" stop-opacity="0"/></linearGradient>
+              <filter id="region-shadow" x="-20%" y="-30%" width="150%" height="170%"><feDropShadow dx="0" dy="11" stdDeviation="13" flood-color="#214e57" flood-opacity=".17"/></filter>
+              <g id="region-chart">
+                <rect width="350" height="190" rx="8" fill="#f9fcfd"/><text x="19" y="30" fill="#365e65">运行趋势</text><text x="264" y="30" class="tiny">示意数据</text>
+                <path d="M20 68H330M20 106H330M20 144H330" stroke="#e3edee"/>
+                <path d="M20 141 53 128 85 137 119 95 154 109 187 76 222 90 255 54 289 69 330 45V162H20Z" fill="url(#chart-fill)"/>
+                <path class="chart-trace" d="M20 141 53 128 85 137 119 95 154 109 187 76 222 90 255 54 289 69 330 45" fill="none" stroke="#368b91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="20" y="179" class="tiny">09:00</text><text x="148" y="179" class="tiny">12:00</text><text x="293" y="179" class="tiny">15:00</text>
+              </g>
+            </defs>
+            <rect width="900" height="560" fill="url(#region-wallpaper)"/><path d="M0 0H900V36H0Z" fill="#f7fcfb" opacity=".8"/><text x="25" y="24" class="tiny">工作桌面</text><text x="780" y="24" class="tiny">FloatLens</text>
+            <g filter="url(#region-shadow)"><rect x="64" y="75" width="685" height="390" rx="15" fill="white"/><path d="M64 119H749" stroke="#e0e9ed"/><circle cx="90" cy="97" r="5" fill="#b4cdc9"/><circle cx="108" cy="97" r="5" fill="#c5dad6"/><circle cx="126" cy="97" r="5" fill="#d3e4df"/><text x="157" y="103">项目运行概览</text><text x="96" y="155" class="tiny">概览</text><text x="164" y="155" class="tiny">任务</text><text x="231" y="155" class="tiny">历史</text>
+              <use href="#region-chart" transform="translate(145 184)"/>
+              <rect x="527" y="184" width="182" height="82" rx="8" fill="#f1f6f7"/><text x="544" y="212" class="tiny">任务状态</text><text x="544" y="244" class="strong">正常运行</text>
+              <rect x="527" y="283" width="182" height="91" rx="8" fill="#f1f6f7"/><text x="544" y="314" class="tiny">最近同步</text><path d="M544 341H673" stroke="#cfdddf" stroke-width="7" stroke-linecap="round"/>
+              <path d="M100 412H445M100 434H372" stroke="#e5edef" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <g class="region-selection"><rect x="140" y="179" width="360" height="200" rx="10" fill="#2673c9" opacity=".06"/><rect class="region-outline" x="140" y="179" width="360" height="200" rx="10" fill="none" stroke="#216cbe" stroke-width="2.5"/><rect x="145" y="145" width="145" height="27" rx="6" fill="#216cbe"/><text x="158" y="164" class="light tiny">仅保留框选区域</text></g>
+            <g class="region-work"><g transform="translate(83 101)" filter="url(#region-shadow)"><rect width="665" height="368" rx="15" fill="#fff"/><path d="M0 43H665" stroke="#e2e9ef"/><text x="25" y="28">项目计划</text><text x="37" y="103" class="strong">把下一步安排好</text><text x="37" y="141">重要的变化，在浮窗里看就好。</text><rect x="37" y="174" width="175" height="143" rx="10" fill="#eff5f8"/><rect x="232" y="174" width="175" height="143" rx="10" fill="#eff5f8"/><rect x="427" y="174" width="201" height="143" rx="10" fill="#eff5f8"/><text x="54" y="205">待处理</text><text x="250" y="205">进行中</text><text x="444" y="205">已完成</text><path d="M56 235H184M56 259H163M250 235H378M250 259H354M446 235H591" stroke="#d4e1e9" stroke-width="7" stroke-linecap="round"/></g></g>
+            <g class="region-pip" filter="url(#region-shadow)"><rect width="356" height="230" rx="12" fill="#fff"/><text x="15" y="26" class="tiny">FloatLens · 区域浮窗</text><path d="M328 13v12m-5-7h10" stroke="#4387ba" stroke-width="2"/><use href="#region-chart" transform="translate(3 40)"/></g>
+            <path class="region-pointer" d="M-9 0H9M0-9V9" stroke="#174e86" stroke-width="2.5"/>
+            <text x="26" y="535" class="tiny">框选区域 · 场景示意</text>
+          </svg>
+        </div><figcaption class="film-caption"><span>框选一块画面</span><span>只留下所选内容</span><span>继续关注变化</span></figcaption></figure>
+        <div class="story-copy"><p class="story-label">FOCUS ON A REGION</p><h3 id="region-story-title">不用整扇窗口，<br>这一块就够了。</h3><p>从复杂界面里框出真正关心的内容。只把图表、进度或一小段资料带到工作旁边。</p><p class="story-detail">区域可跟随窗口，或固定在桌面。周围无关的菜单和面板，不必一起留下。</p></div>
+      </article>
+
+      <article class="motion-story" aria-labelledby="zoom-story-title">
+        <figure><div class="film">
+          <svg viewBox="0 0 900 560" role="img" aria-labelledby="zoom-film-title zoom-film-desc">
+            <title id="zoom-film-title">浮窗内容缩放自动演示</title><desc id="zoom-film-desc">同一个浮窗外框保持不变，内部设计图由百分之一百放大到百分之一百六十五，再平移到另一处细节。两指手势是缩放操作的示意。</desc>
+            <defs>
+              <linearGradient id="zoom-wallpaper" x2="1" y2="1"><stop stop-color="#e7e9f5"/><stop offset="1" stop-color="#d7e4f4"/></linearGradient>
+              <filter id="zoom-shadow" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#203f6a" flood-opacity=".18"/></filter>
+              <clipPath id="zoom-clip"><rect width="456" height="260"/></clipPath>
+              <pattern id="draft-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e3eaf6" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="900" height="560" fill="url(#zoom-wallpaper)"/><path d="M0 0H900V36H0Z" fill="#f6f9ff" opacity=".8"/><text x="25" y="24" class="tiny">工作桌面</text><text x="780" y="24" class="tiny">FloatLens</text>
+            <g opacity=".65"><rect x="60" y="74" width="679" height="397" rx="14" fill="#f7faff"/><path d="M60 117H739" stroke="#dde6f3"/><text x="83" y="102">设计资料</text><path d="M91 159H312M91 183H277M91 207H299" stroke="#dbe5f2" stroke-width="8" stroke-linecap="round"/><rect x="90" y="245" width="92" height="182" rx="8" fill="#e0eaf7"/></g>
+            <g filter="url(#zoom-shadow)"><rect x="222" y="117" width="456" height="338" rx="14" fill="#fff"/><text x="242" y="144" class="tiny">FloatLens · 设计图</text><text x="620" y="144" class="tiny blue">置顶</text>
+              <g transform="translate(222 159)"><g clip-path="url(#zoom-clip)"><rect width="456" height="260" fill="#f7faff"/><g class="zoom-content"><rect width="680" height="440" fill="url(#draft-grid)"/>
+                <path d="M126 128H184M295 128H357M236 159V214" fill="none" stroke="#8aa9da" stroke-width="2"/>
+                <rect x="25" y="93" width="101" height="70" rx="10" fill="#e3edff" stroke="#aec8ed"/><text x="46" y="134" class="blue">输入</text>
+                <rect x="184" y="93" width="111" height="70" rx="10" fill="#2c66bd"/><text x="208" y="134" class="light">处理</text>
+                <rect x="357" y="93" width="102" height="70" rx="10" fill="#e3edff" stroke="#aec8ed"/><text x="379" y="134" class="blue">输出</text>
+                <rect x="181" y="214" width="178" height="102" rx="10" fill="white" stroke="#c8d9ef"/><text x="199" y="247">细节说明</text><path d="M201 267H334M201 286H305" stroke="#d6e4f6" stroke-width="6" stroke-linecap="round"/>
+                <text x="24" y="44" class="tiny">WORKFLOW / 设计参考</text>
+              </g></g></g>
+              <path d="M222 419H678" stroke="#e0e9f5"/><text x="242" y="442" class="tiny">外框大小不变</text><text x="616" y="442" class="tiny blue zoom-one">100%</text><text x="616" y="442" class="tiny blue zoom-two">165%</text>
+            </g>
+            <path d="M207 116H195V454H207M693 116H705V454H693" fill="none" stroke="#97b2d7" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <g class="zoom-hint"><rect x="350" y="340" width="200" height="56" rx="28" fill="#18365a" opacity=".82"/><circle class="gesture-left" cx="430" cy="367" r="9" fill="white"/><circle class="gesture-right" cx="470" cy="367" r="9" fill="white"/></g>
+            <text x="26" y="535" class="tiny">内容放大与平移 · 场景示意</text>
+          </svg>
+        </div><figcaption class="film-caption"><span>保留合适的窗口大小</span><span>双指放大内容</span><span>平移查看细节</span></figcaption></figure>
+        <div class="story-copy"><p class="story-label">ZOOM INTO THE DETAILS</p><h3 id="zoom-story-title">看清细节，<br>不用占满桌面。</h3><p>放大的是画面，不是浮窗外框。两指捏合拉近内容，再拖动或双指滚动查看不同位置。</p><p class="story-detail">支持 10%–1,000% 内容缩放。动画以 100% 到 165% 为例，演示放大和平移。</p></div>
+      </article>
+      <p class="demo-disclaimer">以上为原创自动播放的功能示意，并非实机录屏，不会读取你的屏幕。动画可暂停；系统开启“减少动态效果”时显示静态结果。</p>
+    </div></section>
+
+    <section id="features" class="section"><div class="wrap"><p class="eyebrow">One lens. More perspectives.</p><h2 style="margin-top:14px">你想看的，都有合适的视角。</h2><p class="intro">从一行进度，到整片桌面。只留下需要关注的内容，不必为了它重新整理工作空间。</p><div class="sources">
+      <article class="source"><span class="symbol">WINDOW / 窗口</span><h3>一边看，一边做</h3><p>把播放器、文档或浏览器窗口变成画中画。浮窗持续显示来源画面，而不是一张静态截图。</p><small>适合教程、参考文档、运行日志</small></article>
+      <article class="source"><span class="symbol">REGION / 区域</span><h3>只保留你关心的部分</h3><p>框选局部画面，选择跟随某扇窗口，或固定在桌面位置。不把整扇窗口都搬过来。</p><small>适合进度条、图表、局部参考</small></article>
+      <article class="source"><span class="symbol">APPLICATION / 程序</span><h3>一个程序，一起看</h3><p>平铺所选程序的可捕获窗口。新开的窗口自动加入，关闭的窗口会被移除。</p><small>适合多窗口应用与资料整理</small></article>
+      <article class="source"><span class="symbol">SPACE / 桌面</span><h3>留在这里，看见另一边</h3><p>选择固定的 Mission Control 桌面。留在桌面 1，也能在浮窗里查看桌面 2 的内容。</p><small>按 Mission Control 顺序编号</small></article>
+      <article class="source"><span class="symbol">DISPLAY / 显示器</span><h3>另一块屏幕，近一点</h3><p>把选中的显示器缩到浮窗中。与固定桌面不同，显示器来源随该屏幕当前桌面切换。</p><small>适合多显示器工作环境</small></article>
+      <article class="source"><span class="symbol">HISTORY / 历史</span><h3>常看的，不用重新找</h3><p>恢复最近创建的来源，默认保留 10 条，可调整数量或关闭。来源失效时会显示原因。</p><small>已有浮窗的来源会标记“已恢复”</small></article>
+    </div></div></section>
+
+    <section class="section screenshot-section"><div class="wrap"><div class="split-heading"><div><p class="eyebrow">Inside FloatLens</p><h2 style="margin-top:14px">简单的入口，熟悉的 Mac 体验。</h2></div><p>在“我的浮窗”创建来源、恢复历史。快捷键、外观和菜单栏设置，各归其位。</p></div><figure class="app-figure"><a href="pictures/floatlens-main.png" aria-label="查看 FloatLens 主界面原图"><img src="pictures/floatlens-main.png" alt="浮镜真实主界面：侧栏包含我的浮窗、快捷键、使用指南、实验性、偏好设置和关于；中间提供新建窗口浮窗、区域浮窗及历史记录" width="2040" height="1440" loading="lazy"></a><figcaption>真实应用截图 · 1.1.6 主界面 · 当前下载版本为 1.1.7 · 点击可查看原图</figcaption></figure></div></section>
+
+    <section class="section"><div class="wrap"><p class="eyebrow">Make it yours</p><h2 style="margin-top:14px">小小的浮窗，也能刚刚好。</h2><div class="feature-list">
+      <article><span class="feature-icon" aria-hidden="true">＋</span><div><h3>放大内容，不撑大窗口</h3><p>两指捏合，在 10%–1,000% 之间缩放。超过 100% 时，拖动画面或双指滚动查看其他位置，控制栏可一键还原。</p></div></article>
+      <article><span class="feature-icon" aria-hidden="true">◐</span><div><h3>存在感，由你决定</h3><p>调整画面透明度、浮窗尺寸和圆角；设置置顶、跨桌面显示。需要专注时，也可统一隐藏所有浮窗。</p></div></article>
+      <article><span class="feature-icon" aria-hidden="true">Ⅱ</span><div><h3>该刷新时刷新，该停时停</h3><p>支持暂停与恢复，帧率可选 1、5、15、30、60 fps。按内容更新速度选择，不必始终使用最高帧率。</p></div></article>
+      <article><span class="feature-icon" aria-hidden="true">⌘</span><div><h3>让常用动作，更顺手</h3><p>自定义四项全局快捷键。通过菜单栏集中管理浮窗，也可设置 Dock 图标、语言、外观与登录时启动。</p></div></article>
+    </div><div class="keys"><strong>开箱即用的快捷键</strong><span class="key">窗口浮窗 <kbd>⇧⌘F</kbd></span><span class="key">区域浮窗 <kbd>⇧⌘R</kbd></span><span class="key">查看历史 <kbd>⌃⌥H</kbd></span></div></div></section>
+
+    <section id="start" class="section"><div class="wrap"><p class="eyebrow">Get started</p><h2 style="margin-top:14px">从安装，到第一个浮窗。</h2><div class="workflow"><article><span class="step">安装应用</span><h3>拖进“应用程序”</h3><p>下载 DMG，打开后把 FloatLens.app 拖入 Applications。首次启动自动开始 30 天全功能试用。</p></article><article><span class="step">授予权限</span><h3>允许屏幕画面采集</h3><p>首次采集时，在系统设置的“隐私与安全性 → 屏幕与系统音频录制”中授权，并按系统提示重新打开应用。</p></article><article><span class="step">选择来源</span><h3>把需要的内容留下</h3><p>点击“新建窗口浮窗”选择窗口、程序、桌面或显示器；需要局部画面时，选择“新建区域浮窗”。</p></article></div><p class="small" style="margin-top:28px">当前安装包为临时签名版本。首次打开可能被 macOS 阻止，请先阅读下方<a class="signing-link" href="#install-signing">安装与签名说明</a>。</p></div></section>
+
+    <section class="section privacy"><div class="wrap privacy-grid"><div><p class="eyebrow">Local by design</p><h2>你的屏幕内容，<br>留在你的 Mac 上。</h2><p class="privacy-text">用于观看，不用于上传。浮窗画面在本机显示，最近使用的来源保留在本机。</p></div><ul><li><strong>画面不上传。</strong> 屏幕录制权限用于采集并显示所选画面，不代表会将画面录制成视频文件。</li><li><strong>联网有明确用途。</strong> 激活、设备名额管理和更新检查连接独立服务，不是完全离线应用。</li><li><strong>更新由你确认。</strong> 下载更新并校验后，在 Finder 中显示安装包，不会静默替换应用。</li></ul></div></section>
+
+    <section class="section"><div class="wrap faq-grid"><div><p class="eyebrow">Good to know</p><h2 style="margin-top:14px">下载前，<br>你可能想知道。</h2></div><div class="faq-list">
+      <details open><summary>哪些 Mac 可以使用？</summary><p>需要 macOS 15.2 或更新版本。DMG 包含 arm64 与 x86_64 两种架构，适用于 Apple 芯片与 Intel Mac。实机验证在 Apple 芯片上完成，不能据此保证所有 Intel 机型均已实测。</p></details>
+      <details><summary>试用与正式授权有什么区别？</summary><p>首次启动自动开始 30 天全功能试用。个人版最多绑定 2 台设备，家庭版最多 5 台设备；使用激活码在“关于”中激活。新付费凭据有效期为 10 天，通过联网刷新续期，不保证永久离线使用。价格与激活码获取方式请向发布者咨询，本页面不提供在线购买。</p></details>
+      <details><summary>浮窗能直接操作原来的应用吗？</summary><p>浮窗展示的是来源画面的镜像，不是远程控制窗口。缩放、平移和拖动控制浮窗本身；需要点击源应用的按钮或输入内容时，请返回原窗口。</p></details>
+      <details><summary>所有视频、最小化或被遮挡的窗口都能显示吗？</summary><p>不能保证。受保护的视频、最小化窗口、主动暂停绘制的程序以及某些系统叠层可能无法完整显示。“尽量保持被遮挡源窗口刷新”是实验性能力，部分桌面与刷新功能使用私有接口，兼容性可能随 macOS 更新变化。</p></details>
+      <details><summary>固定桌面和显示器来源有什么区别？</summary><p>固定桌面选择的是某个 Mission Control Space，例如桌面 2；显示器来源跟随该显示器当前正在展示的桌面。选择哪种方式，取决于你要持续关注某个桌面，还是整块屏幕的当前内容。</p></details>
+      <details><summary>这是开源项目吗？</summary><p>这个仓库用于发布产品介绍、演示页面、图片和安装包，不包含应用源代码。公开下载安装包不等同于开源授权，应用使用遵循其授权机制。</p></details>
+    </div></div></section>
+
+    <section id="download" class="section download-section"><div class="wrap"><img class="download-icon" src="pictures/floatlens-icon.png" width="76" height="76" alt="FloatLens 图标" loading="lazy"><h2>把重要的内容，留在眼前。</h2><p>下载 FloatLens 浮镜，开始 30 天全功能试用。</p><div class="actions"><a class="button primary" href="FloatLens-1.1.7.dmg" download>下载 FloatLens 1.1.7</a><a class="button" href="README.md">阅读项目说明</a></div><div class="release-info"><span>macOS 15.2+</span><span>Apple Silicon / Intel</span><span>Build 18</span><span>1.95 MB</span></div><aside class="install-note signing-notice" id="install-signing" aria-labelledby="signing-title">
+<div class="signing-heading"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M24 4 41 11V24C41 34 32 41 24 45 16 41 7 34 7 24V11Z" fill="#fff0cd" stroke="#ad620b" stroke-width="2"/><path d="M24 14V27" stroke="#995207" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="34" r="2.5" fill="#995207"/></svg><div><span class="signing-label">首次安装前请阅读</span><h3 id="signing-title">安装与签名说明</h3></div></div>
+<p><strong>当前版本使用临时签名，macOS 可能阻止首次打开。</strong><br>FloatLens 1.1.7 采用 ad-hoc 签名，并非 Developer ID 签名发行版。出现系统拦截时，请按以下顺序检查。</p>
+<ol class="signing-steps"><li><strong>确认下载来源</strong><span>仅使用可信发布来源，并核对下方安装包 SHA-256。</span></li><li><strong>查看系统提示</strong><span>打开「系统设置 → 隐私与安全性」。如果系统提供「仍要打开」，确认来源可信后按提示操作。</span></li><li><strong>仍无法打开？</strong><span>向发布者索取 Developer ID 签名并公证的版本，不要关闭系统整体安全保护。</span></li></ol>
+<p class="signing-footnote">不同 macOS 版本的提示与选项可能不同；上述步骤不保证所有系统均允许打开。</p></aside><div class="checksum">安装包 SHA-256 · 1,949,716 bytes<code>f028691f4fc4b6f393f2a96243f374717989a6f2950d4189c6f56959067e54c5</code></div></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><p><strong>FloatLens 浮镜</strong> &nbsp; Always-on-top windows &amp; picture-in-picture for Mac.</p><a href="#main">回到顶部</a></div></footer>
+  <script>
+    (() => {
+      'use strict';
+      const toggle = document.getElementById('motion-toggle');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      toggle.hidden = reducedMotion.matches;
+      toggle.addEventListener('click', () => {
+        const paused = document.body.classList.toggle('motion-paused');
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused ? '继续演示动画' : '暂停演示动画';
+      });
+      reducedMotion.addEventListener('change', event => { toggle.hidden = event.matches; });
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => { entry.target.dataset.offscreen = String(!entry.isIntersecting); });
+        }, {threshold: 0.1});
+        document.querySelectorAll('.motion-story').forEach(story => observer.observe(story));
+      }
+      function syncVisibility() {
+        document.body.classList.toggle('motion-hidden', document.hidden);
+      }
+      document.addEventListener('visibilitychange', syncVisibility);
+      syncVisibility();
+    })();
+  </script>
+</body>
+</html>
